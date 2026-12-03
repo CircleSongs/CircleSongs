@@ -5,7 +5,7 @@
 # by hand in a cloud session. The result is cached in the environment snapshot,
 # so it changes to the repo root first. Safe to run repeatedly.
 #
-# This is the one-off provisioning step: runtimes, dependencies and a prepared
+# This is the one-off provisioning step: runtimes, dependencies and a loaded
 # test database. Services are not running in later sessions (snapshots keep
 # files, not processes); script/cloud-session.sh, run by the SessionStart hook,
 # starts Postgres again each session.
@@ -72,7 +72,7 @@ bundle install
 yarn install --frozen-lockfile
 
 # Use the image's local Postgres in place of the repo's Docker setup, with
-# CI's role and password. Prepare the test database now so it is in the
+# CI's role and password. Load the test schema now so it is in the
 # snapshot, then stop Postgres: processes do not survive, and
 # script/cloud-session.sh starts it each session.
 if command -v pg_ctlcluster >/dev/null 2>&1 && [ "$(id -u)" = 0 ]; then
@@ -97,7 +97,10 @@ END
 \$\$;
 SQL
 
-  RAILS_ENV=test DATABASE_URL="$DATABASE_URL" bin/rails db:prepare
+  # Like CI: create the database, then load the schema. Not db:prepare, which
+  # seeds a new database, and db/seeds.rb needs ImageMagick (`magick`).
+  RAILS_ENV=test DATABASE_URL="$DATABASE_URL" bin/rails db:create
+  RAILS_ENV=test DATABASE_URL="$DATABASE_URL" bin/rails db:schema:load
   service postgresql stop
 else
   echo "cloud-setup.sh: no local Postgres or not root; skipped database setup" >&2

@@ -4,8 +4,9 @@
 #
 # Cloud snapshots keep files only, not running processes, so Postgres is down
 # at the start of each session. This starts it, makes sure the app's role
-# exists, installs dependencies if they are out of date and prepares the test
-# database. It does nothing outside the cloud, and is safe to rerun by hand:
+# exists, installs dependencies if they are out of date and loads the schema
+# into the test database. It does nothing outside the cloud, and is safe to
+# rerun by hand:
 #
 #   CLAUDE_CODE_REMOTE=true script/cloud-session.sh
 #
@@ -79,8 +80,13 @@ step="yarn install"
 # Same command as CI; skipped when node_modules already matches yarn.lock.
 yarn check --integrity >/dev/null 2>&1 || yarn install --frozen-lockfile
 
-step="db:prepare"
-bin/rails db:prepare
+step="create test database"
+# Like CI: create the database, then load the schema. Not db:prepare, which
+# seeds a new database, and db/seeds.rb needs ImageMagick (`magick`).
+bin/rails db:create
+
+step="load schema"
+bin/rails db:schema:load
 
 step="persist environment"
 # Make the runtime and database settings available to later shell commands.
@@ -91,4 +97,4 @@ if [ -n "${CLAUDE_ENV_FILE:-}" ]; then
   } >> "$CLAUDE_ENV_FILE"
 fi
 
-echo "cloud-session: ready (postgres up, dependencies current, test database prepared)" >&3
+echo "cloud-session: ready (postgres up, dependencies current, test schema loaded)" >&3
