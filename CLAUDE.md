@@ -96,7 +96,9 @@ docker compose up -d          # start postgres 18
 In Claude Code on the web, tests use the image's local PostgreSQL, not `docker compose`.
 A `SessionStart` hook in `.claude/settings.json` runs `script/cloud-session.sh` on every
 session start and resume: it starts Postgres, creates the `circle-songs` role, installs
-gems and JS packages if needed and runs `RAILS_ENV=test bin/rails db:prepare`. It does
+gems and JS packages if needed and creates the test database and runs
+`RAILS_ENV=test bin/rails db:schema:load`, as CI does (never `db:prepare`: it seeds, and the
+seeds need ImageMagick, which the image lacks). It does
 nothing outside the cloud (`CLAUDE_CODE_REMOTE` must be `true`). Its one stdout line
 says it finished or which step failed. If the database is down, run it by hand:
 
