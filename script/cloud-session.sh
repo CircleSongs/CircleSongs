@@ -22,7 +22,9 @@ exec 3>&1 1>&2
 step="setup"
 trap 'echo "cloud-session: FAILED at step \"$step\" (details on stderr)" >&3; exit 0' ERR
 
-# Same role, password and database as CI (.github/workflows/ci.yml).
+# Same role, password and database as CI (.github/workflows/ci.yml) and
+# script/cloud-setup.sh, which creates the role once: keep the three in step.
+# The role check below only guards against a cache that lacks it.
 DB_USER="circle-songs"
 DB_PASSWORD="password"
 DB_NAME="circle-songs_test"
