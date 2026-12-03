@@ -91,6 +91,31 @@ docker compose up -d          # start postgres 18
 - Capybara + headless Chrome for system tests
 - SimpleCov for coverage
 
+## Cloud sessions
+
+In Claude Code on the web, tests use the image's local PostgreSQL, not `docker compose`.
+A `SessionStart` hook in `.claude/settings.json` runs `script/cloud-session.sh` on every
+session start and resume: it starts Postgres, creates the `circle-songs` role, installs
+gems and JS packages if needed and runs `RAILS_ENV=test bin/rails db:prepare`. It does
+nothing outside the cloud (`CLAUDE_CODE_REMOTE` must be `true`). Its one stdout line
+says it finished or which step failed. If the database is down, run it by hand:
+
+```sh
+CLAUDE_CODE_REMOTE=true script/cloud-session.sh
+```
+
+The commands CI runs (`DATABASE_URL` is `postgres://circle-songs:password@localhost:5432/circle-songs_test`;
+the hook exports it for the session):
+
+```sh
+# Unit and request specs (the `test` job; run `yarn install --frozen-lockfile`,
+# `bin/rails db:schema:load` and `bundle exec vite build` first)
+RAILS_ENV=test bundle exec rspec --exclude-pattern 'spec/system/**/*_spec.rb'
+
+# System specs (the `system-test` job; same prerequisites, plus Chrome)
+RAILS_ENV=test BROWSER=headless_chrome bundle exec rspec spec/system
+```
+
 ## Maintenance Page
 
 Heroku's router serves a static page while `heroku maintenance:on` is active, and
