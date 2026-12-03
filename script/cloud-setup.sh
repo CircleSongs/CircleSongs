@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Setup script for Claude Code on the web. Paste it (or load it with "Choose
-# file") in the cloud environment's Setup script field. It runs once, from the
-# checkouts' parent directory, and the result is cached in the environment
-# snapshot, so it changes to the repo root first. Safe to run repeatedly.
+# Setup script for Claude Code on the web. The environment's own setup script
+# runs this file from the checkouts' parent directory (bash CircleSongs/script/cloud-setup.sh);
+# it is not pasted into the environment's Setup script field. It can also be run
+# by hand in a cloud session. The result is cached in the environment snapshot,
+# so it changes to the repo root first. Safe to run repeatedly.
 #
 # This is the one-off provisioning step: runtimes, dependencies and a prepared
 # test database. Services are not running in later sessions (snapshots keep
