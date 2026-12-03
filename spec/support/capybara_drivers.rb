@@ -17,6 +17,23 @@ Selenium::WebDriver::Remote::Bridge.prepend(Module.new do
   end
 end)
 
+# Chrome 158+ rejects origin "*" in Storage.clearDataForOrigin ("* is not a
+# valid URL"), which Capybara 3.40 sends when resetting the session. Capybara
+# only clears local/session storage for the current page when it is told not to
+# use that wildcard call, so force the per-page clear and clear cookies
+# browser-wide.
+Capybara::Selenium::Driver::ChromeDriver.prepend(Module.new do
+  def uniform_storage_clear?
+    false
+  end
+
+  def execute_cdp(cmd, params = {})
+    return super("Network.clearBrowserCookies") if cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+    super
+  end
+end)
+
 Capybara.register_driver :headless_chrome do |app|
   options = Selenium::WebDriver::Chrome::Options.new
   options.add_argument("--headless=new")
@@ -24,7 +41,11 @@ Capybara.register_driver :headless_chrome do |app|
   options.add_argument("--disable-gpu")
   options.add_argument("--no-sandbox")
 
-  Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
+  Capybara::Selenium::Driver.new(
+    app,
+    browser: :chrome,
+    options: options
+  )
 end
 
 Capybara.javascript_driver = :headless_chrome
