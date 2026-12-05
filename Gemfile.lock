@@ -502,7 +502,7 @@ GEM
       prism (>= 1.2, < 2.0)
       rbs (>= 3, < 5)
     ruby-progressbar (1.13.0)
-    rubyzip (3.7.0)
+    rubyzip (3.7.1)
     sanitize (7.0.2)
       crass (~> 1.0.8)
       nokogiri (>= 1.19.7)
@@ -515,7 +515,7 @@ GEM
       sprockets-rails
       tilt
     securerandom (0.4.1)
-    selenium-webdriver (4.51.0)
+    selenium-webdriver (4.54.0)
       base64 (~> 0.2)
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
@@ -637,7 +637,7 @@ DEPENDENCIES
   rubocop-rspec_rails (~> 2.30)
   ruby-lsp (~> 0.26.9)
   sassc-rails (~> 2.1)
-  selenium-webdriver (~> 4.28)
+  selenium-webdriver (~> 4.54)
   shoulda-matchers (~> 8.0)
   simple_form (~> 5.3)
   simplecov (~> 1.3)
