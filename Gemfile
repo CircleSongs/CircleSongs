@@ -46,7 +46,7 @@ group :development, :test do
   gem "rubocop-rspec", "~> 3.4"
   gem "rubocop-rails", "~> 2.29"
   gem "ruby-lsp", "~> 0.26.9"
-  gem "guard", "~> 2.19"
+  gem "guard", "~> 2.21"
   gem "guard-rspec", "~> 4.7"
 end
 
