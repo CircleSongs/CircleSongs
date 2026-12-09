@@ -1,0 +1,61 @@
+# Enables GitHub auto-merge (the PR merges once required status checks pass) for:
+# - Dependabot patch and minor updates, including security updates of those
+#   sizes. Auto-merge stays enabled when someone with write access (for example
+#   Claude) pushes a fix to one. Majors stay open unless labeled.
+# - Same-repo PRs labeled `claude-auto-merge` that are Dependabot's or on a
+#   `claude/` branch. Claude applies the label only under the rules in its
+#   daily maintenance prompt; removing the label before merge cancels
+#   auto-merge. Deleting the label from the repo turns this off.
+# Needs "Allow auto-merge" in repo settings and required status checks on the
+# default branch; without required checks, auto-merge merges straight away.
+# Written by the setup-repo-maintenance skill. Delete this file to undo.
+name: auto-merge
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  dependabot:
+    if: >-
+      github.actor == 'dependabot[bot]' &&
+      github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-latest
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+      - if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        run: gh pr merge --auto --rebase "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  labeled:
+    if: >-
+      github.event.action == 'labeled' &&
+      github.event.label.name == 'claude-auto-merge' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.pull_request.user.login == 'dependabot[bot]' ||
+      startsWith(github.event.pull_request.head.ref, 'claude/'))
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr merge --auto --rebase "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  unlabeled:
+    if: >-
+      github.event.action == 'unlabeled' &&
+      github.event.label.name == 'claude-auto-merge' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr merge --disable-auto "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
