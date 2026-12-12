@@ -347,13 +347,13 @@ GEM
       ast (~> 2.4.1)
       racc
     parslet (2.0.0)
-    pg (1.7.0)
-    pg (1.7.0-aarch64-linux)
-    pg (1.7.0-aarch64-linux-musl)
-    pg (1.7.0-arm64-darwin)
-    pg (1.7.0-x86_64-darwin)
-    pg (1.7.0-x86_64-linux)
-    pg (1.7.0-x86_64-linux-musl)
+    pg (1.7.1)
+    pg (1.7.1-aarch64-linux)
+    pg (1.7.1-aarch64-linux-musl)
+    pg (1.7.1-arm64-darwin)
+    pg (1.7.1-x86_64-darwin)
+    pg (1.7.1-x86_64-linux)
+    pg (1.7.1-x86_64-linux-musl)
     pghero (4.1.0)
       activerecord (>= 7.2)
     pp (0.6.4)
@@ -621,7 +621,7 @@ DEPENDENCIES
   mail_form (~> 1.10)
   net-smtp (~> 0.5)
   newrelic_rpm (~> 10.10)
-  pg (~> 1.5)
+  pg (~> 1.7)
   pghero
   puma
   rack-mini-profiler
