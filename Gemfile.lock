@@ -316,7 +316,7 @@ GEM
       timeout
     net-smtp (0.5.2)
       net-protocol
-    newrelic_rpm (10.9.1)
+    newrelic_rpm (10.10.0)
       logger
     nio4r (2.7.5)
     nokogiri (1.19.7)
@@ -620,7 +620,7 @@ DEPENDENCIES
   listen (~> 3.9)
   mail_form (~> 1.10)
   net-smtp (~> 0.5)
-  newrelic_rpm (~> 10.0)
+  newrelic_rpm (~> 10.10)
   pg (~> 1.5)
   pghero
   puma
