@@ -16,8 +16,9 @@ class ContactForm < MailForm::Base
     {
       subject: subject_text,
       to: Rails.application.credentials.contact_email,
-      from: "#{from_name} <#{from_email}>"
-    }
+      from: from_address,
+      reply_to: email.presence
+    }.compact
   end
 
   private
@@ -25,8 +26,13 @@ class ContactForm < MailForm::Base
       name.presence || DEFAULT_FROM_NAME
     end
 
-    def from_email
-      email.presence || self.class.default_from_email
+    # Always send from the site's own address: a visitor's address as the
+    # sender breaks SMTP when it is malformed (rb#16) and fails SPF/DMARC.
+    # The visitor's name stays as the display name, quoted as needed.
+    def from_address
+      Mail::Address.new(self.class.default_from_email).tap do |address|
+        address.display_name = from_name
+      end.format
     end
 
     def subject_text
