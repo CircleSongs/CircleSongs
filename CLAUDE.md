@@ -135,4 +135,6 @@ hours is ignored and the line is hidden, rather than showing a stale time.
 
 - GitHub Actions CI: PostgreSQL 18 service, RSpec + Vite build
 - Heroku deployment (triggered on main branch push after CI passes)
+- Auto-merge (`.github/workflows/auto-merge.yml`) uses the `AUTO_MERGE_TOKEN` secret (Actions and
+  Dependabot). Merges made with `GITHUB_TOKEN` start no workflows, so CI and the deploy never run.
 - `app.json` for Heroku config

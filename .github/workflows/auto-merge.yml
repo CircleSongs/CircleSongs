@@ -8,6 +8,11 @@
 #   auto-merge. Deleting the label from the repo turns this off.
 # Needs "Allow auto-merge" in repo settings and required status checks on the
 # default branch; without required checks, auto-merge merges straight away.
+# Uses the AUTO_MERGE_TOKEN secret (a fine-grained personal access token with
+# Contents and Pull requests read/write on this repo), stored as both an
+# Actions and a Dependabot secret. GitHub starts no workflows for pushes made
+# with GITHUB_TOKEN, so a merge done by auto-merge enabled with it never runs
+# CI or the Heroku deploy on main. Without the secret, GITHUB_TOKEN is used.
 # Written by the setup-repo-maintenance skill. Delete this file to undo.
 name: auto-merge
 
@@ -32,7 +37,7 @@ jobs:
         run: gh pr merge --auto --rebase "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
 
   labeled:
     if: >-
@@ -46,7 +51,7 @@ jobs:
       - run: gh pr merge --auto --rebase "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
 
   unlabeled:
     if: >-
@@ -58,4 +63,4 @@ jobs:
       - run: gh pr merge --disable-auto "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
