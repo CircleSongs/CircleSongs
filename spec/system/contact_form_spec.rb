@@ -17,7 +17,8 @@ RSpec.describe "As a guest" do
     click_on "Submit"
     expect(page).to have_text I18n.t("contact_forms.create.success")
     expect(last_email.to).to include Rails.application.credentials.contact_email
-    expect(last_email.from).to include email
+    expect(last_email.from).to eq [Rails.application.credentials.contact_email]
+    expect(last_email.reply_to).to include email
     expect(page).to have_current_path songs_path
   end
 
