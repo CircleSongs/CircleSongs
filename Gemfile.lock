@@ -498,7 +498,7 @@ GEM
       prism (>= 1.2, < 2.0)
       rbs (>= 3, < 5)
     ruby-progressbar (1.13.0)
-    rubyzip (3.7.1)
+    rubyzip (3.9.0)
     sanitize (7.0.4)
       crass (~> 1.0.9)
       nokogiri (>= 1.19.7)
