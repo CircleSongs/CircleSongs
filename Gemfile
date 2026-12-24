@@ -43,7 +43,7 @@ group :development, :test do
   gem "rubocop-capybara", "~> 3.1"
   gem "rubocop-rspec_rails", "~> 2.30"
   gem "rubocop", "~> 1.93"
-  gem "rubocop-rspec", "~> 3.4"
+  gem "rubocop-rspec", "~> 3.11"
   gem "rubocop-rails", "~> 2.29"
   gem "ruby-lsp", "~> 0.26.9"
   gem "guard", "~> 2.21"
