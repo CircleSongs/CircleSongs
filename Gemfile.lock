@@ -514,7 +514,7 @@ GEM
       sprockets-rails
       tilt
     securerandom (0.4.1)
-    selenium-webdriver (4.54.0)
+    selenium-webdriver (4.55.0)
       base64 (~> 0.2)
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
@@ -637,7 +637,7 @@ DEPENDENCIES
   rubocop-rspec_rails (~> 2.30)
   ruby-lsp (~> 0.26.9)
   sassc-rails (~> 2.1)
-  selenium-webdriver (~> 4.54)
+  selenium-webdriver (~> 4.55)
   shoulda-matchers (~> 8.0)
   simple_form (~> 5.3)
   simplecov (~> 1.3)
