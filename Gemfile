@@ -3,7 +3,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby "4.0.7"
 
-gem "aws-sdk-s3", "~> 1.245"
+gem "aws-sdk-s3", "~> 1.250"
 gem "activeadmin", "4.0.0.beta23"
 gem "acts_as_list", "~> 1.2"
 gem "acts-as-taggable-on", "~> 13.0"
@@ -62,10 +62,10 @@ end
 
 group :test do
   gem "capybara", "~> 3.40"
-  gem "ffaker", "~> 2.24"
+  gem "ffaker", "~> 2.27"
   gem "rspec_junit_formatter", "~> 0.8.0"
   gem "rspec-rails", "~> 8.1"
-  gem "selenium-webdriver", "~> 4.54"
+  gem "selenium-webdriver", "~> 4.55"
   gem "shoulda-matchers", "~> 8.0"
   gem "simplecov", "~> 1.3"
 end
