@@ -41,7 +41,7 @@ group :development, :test do
   gem "bullet"
   gem "bundler-audit", require: false
   gem "rubocop-capybara", "~> 3.1"
-  gem "rubocop-rspec_rails", "~> 2.30"
+  gem "rubocop-rspec_rails", "~> 2.34"
   gem "rubocop", "~> 1.93"
   gem "rubocop-rspec", "~> 3.11"
   gem "rubocop-rails", "~> 2.29"
