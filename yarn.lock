@@ -495,10 +495,10 @@ chokidar@^5.0.0:
   dependencies:
     readdirp "^5.0.0"
 
-chordsheetjs@^18.0.0:
-  version "18.0.0"
-  resolved "https://registry.yarnpkg.com/chordsheetjs/-/chordsheetjs-18.0.0.tgz#b244e2a8c565492c89757a8f2a53d34800e8c245"
-  integrity sha512-i5ElOU6I9ra5BEc1hfMwMnl67xnsVYs2C4eg7Mbs4BiVP9gdvjjCFutJ/I4MBZR3sBEHqmK+ug+X80YPdk48Iw==
+chordsheetjs@^18.0.1:
+  version "18.0.1"
+  resolved "https://registry.yarnpkg.com/chordsheetjs/-/chordsheetjs-18.0.1.tgz#727e55c278195ebf5ae4222ecc76ecd29ed52b6a"
+  integrity sha512-fvZ6/6ihgCfMetqqLBip6dIvyzc6OpD2klCxH9po8uExK0+LH0yGEc9gAIVj2db1h34bF9L7UOVrUd7V8FVY9A==
 
 colorjs.io@^0.7.0:
   version "0.7.1"
