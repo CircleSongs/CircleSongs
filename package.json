@@ -17,7 +17,7 @@
     "@tailwindcss/vite": "^4",
     "bootstrap": "^5.3.9",
     "bootswatch": "^5.3.3",
-    "chordsheetjs": "^18.0.0",
+    "chordsheetjs": "^18.0.1",
     "flowbite": "^5.0.0",
     "jspdf": "^4.2.1",
     "sass-embedded": "^2.3.0",
